@@ -1,0 +1,72 @@
+Metadata-Version: 2.4
+Name: notes-export
+Version: 0.1.0
+Summary: Local macOS Apple Notes exporter for Markdown archives.
+Author: Codex
+License: MIT
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+
+# notes-export
+
+`notes-export` is a local macOS CLI that exports Apple Notes content already synced to your Mac into Markdown files with YAML frontmatter.
+
+## Features
+
+- Reads notes through the Notes app scripting interface
+- Enriches metadata from the local Notes store when possible
+- Exports one Markdown file per note
+- Preserves folder hierarchy
+- Exports attachments into `_assets/`
+- Supports dry runs and structured warnings
+
+## Requirements
+
+- macOS with Notes.app
+- Notes synced locally from iCloud or another configured Notes account
+- Automation permission for Terminal or the invoking app to control Notes
+- Full Disk Access if you want local store enrichment
+
+## Install
+
+```bash
+python3 -m pip install -e .
+```
+
+## Usage
+
+```bash
+notes-export export --output ./exports
+notes-export export --output ./exports --dry-run
+notes-export export --output ./exports --account iCloud --folder "Work/Projects"
+```
+
+## Output
+
+Each note is exported as a Markdown file with YAML frontmatter:
+
+```yaml
+---
+note_id: "note-id"
+title: "Title"
+created_at: "2026-03-15T12:00:00Z"
+updated_at: "2026-03-15T12:30:00Z"
+account: "iCloud"
+folder_path: "Work/Projects"
+tags:
+  - example
+password_protected: false
+shared: false
+source: "apple-notes"
+exported_at: "2026-03-15T20:00:00Z"
+attachments: []
+extra_flags: {}
+---
+```
+
+## Notes
+
+- Apple does not provide a public iCloud Notes API for this use case. This tool exports from the locally synced Notes data on your Mac.
+- Tags and other extra metadata depend on Apple private storage internals and may not be available on every macOS release.
+- Locked notes export metadata even when their contents are not readable.
+

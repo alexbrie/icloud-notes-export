@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notes-export"
+version = "0.1.0"
+description = "Local macOS Apple Notes exporter for Markdown archives."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Alex Brie", email = "alexbrie@gmail.com" },
+  { name = "Codex" }
+]
+license = { text = "MIT" }
+
+[project.scripts]
+notes-export = "notes_export.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

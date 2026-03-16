@@ -1,0 +1,2 @@
+[console_scripts]
+notes-export = notes_export.cli:main
